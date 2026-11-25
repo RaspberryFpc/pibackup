@@ -1378,7 +1378,8 @@ begin
 
     // image ändern
     ModifyImage(p2mpoint);
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lSync;
     ListBoxaddscroll(listbox1, 'Removed unnecessary files from the image');
     ListBoxaddscroll(listbox1, '');
     ListBoxaddscroll(listbox1, 'Check the file system consistency of the image and correct it if necessary');
@@ -1392,7 +1393,8 @@ begin
     if Pos('errors', LowerCase(s)) > 0 then
       Listboxaddscroll(listbox1, 'Filesystem check reported errors');
 
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
 
     s := PrexeThreadedBash('/sbin/resize2fs -M -p ' + looppartition, listbox1, progressbar1, 1);
     progressbar1.Position := progressbar1.Max;
@@ -1651,7 +1653,8 @@ begin
     // delete partition1 and partition2
     Listboxaddscroll(listbox1, '---------- preparing destination: ' + selecteddrive + ' ----------');
 
-    runcommand('sync', s);
+    //runcommand('sync', s);
+    lsync;
 
     par2name := PartitionName(selecteddrive, 2);
     par1name := PartitionName(selecteddrive, 1);
@@ -1712,11 +1715,13 @@ begin
     // in cmdline eintragen
     write_mbr(newmbr, selecteddrive);
 
-    runcommand('sync', s);
+    //runcommand('sync', s);
+    lsync;
     s := PrexeThreadedBash('partprobe ' + selecteddrive, listbox1);
     sleep(1000);
     par2name := partitionname(selecteddrive, 2);
-    runcommand('sync', s);
+    //runcommand('sync', s);
+    lsync;
 
     CloseMountTarget(par2name);
 
@@ -2074,7 +2079,8 @@ begin
     fillchar(newmbr.PartitionEntries[3], sizeof(newmbr.PartitionEntries[3]), 0);
     fillchar(newmbr.PartitionEntries[4], sizeof(newmbr.PartitionEntries[4]), 0);
     write_mbr(newmbr,target);
-    runcommand('sync', s);
+    //runcommand('sync', s);
+    lSync;
      s := PrexeThreadedBash('partprobe ' + selecteddrive, listbox1);
      sleep(2000);
 
@@ -2139,7 +2145,8 @@ begin
   EnableSel;
   Listboxaddscroll(listbox1, starline('all done', 80));
   Listboxaddscroll(listbox1, '');
-  runcommand('sync', s);
+  //runcommand('sync', s);
+  lsync;
   s := PrexeThreadedBash('partprobe ' + selecteddrive, listbox1);
   sleep(2000);
     startudiskie;

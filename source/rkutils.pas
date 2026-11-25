@@ -7,6 +7,8 @@ interface
 uses
   Classes, SysUtils, process, baseunix, unix, LazUTF8, fileutil, dateutils, StdCtrls, Forms, Dialogs, UnixType, ExtCtrls;
 
+procedure lsync; cdecl; external 'libc' name 'sync';
+
 type
   TMBRPartition = packed record
     BootFlag: byte;         // 0x0 Bootflag
@@ -29,6 +31,8 @@ type
     PartitionEntries: array[1..4] of TMBRPartition; // 0x1BE–0x1FD
     Signature: word;                          // 0x1FE–0x1FF (muss $AA55)
   end;
+
+
 
 
 type
@@ -57,6 +61,8 @@ type
 
 const
 tempmountpoint='/tmp/tempworkmountpoint';
+
+
 
 procedure EnsureEnoughSpace(const FilePath: string; NewSize: int64);
 function statvfs(path: pchar; var buf: TStatVFS): cint; cdecl; external 'c';
@@ -1365,7 +1371,8 @@ begin
     // --- NetworkManager State setzen ---
     WriteTextFile(mountpoint + '/var/lib/NetworkManager/NetworkManager.state', ['[main]', 'NetworkingEnabled=true', 'WirelessEnabled=true', 'WWANEnabled=true']);
 
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
   end;
 
 
@@ -1427,7 +1434,8 @@ begin
     finally
       fs.Free;
     end;
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
 
     end;
 
@@ -1500,7 +1508,8 @@ begin
       sl.Free;
     end;
 
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
 
   except
   end;
@@ -1547,7 +1556,8 @@ begin
 
   finally
     sl.Free;
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
   end;
 end;
 
@@ -1560,7 +1570,9 @@ begin
   AssignFile(F, MountPoint + '/ssh');
   Rewrite(F);
   CloseFile(F);
-  RunCommand('sync', s);
+
+  //RunCommand('sync', s);
+  lsync;
 end;
 
 
@@ -1751,7 +1763,8 @@ begin
 
 
 
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
 
   finally
     if Assigned(SourceStream) then FreeAndNil(SourceStream);
@@ -1891,7 +1904,8 @@ begin
      setlength(buffer, BufferSize);
   end;
 
-  RunCommand('sync', st);
+  //RunCommand('sync', st);
+  lsync;
 end;
 
 
@@ -2115,9 +2129,11 @@ begin
       end;
     end;
 
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
     DeleteFile(FilePath);
-    RunCommand('sync', s);
+    //RunCommand('sync', s);
+    lsync;
     listboxaddscroll(listbox, 'Fillfile deleted and system sync complete.');
   end;
 end;
@@ -2176,7 +2192,8 @@ begin
 
 
   write_mbr(d_mbr,destination);
-  RunCommand('sync', s);
+  //RunCommand('sync', s);
+  lsync;
   runcommand('partprobe ' + destination,s);
 
   try
@@ -2271,12 +2288,13 @@ begin
 
   finally
     if Assigned(fdest) then
-      FpFsync(fdest.Handle);
+      Fpfsync(fdest.Handle);
 
     FreeAndNil(fdest);
     FreeAndNil(fsource);
 
-    RunCommand('sync', St);
+    //RunCommand('sync', St);
+    lsync;
     RunCommand('partprobe ' + Destination, st);
   end;
 

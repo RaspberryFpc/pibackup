@@ -30,16 +30,6 @@ Unlike many SD card imaging tools, **pibackup** supports both small SD cards and
 
 ---
 
-# ⚙️ Headless Setup Options
-
-For fresh Raspberry Pi installations:
-
-* Enable SSH on first boot
-* Set username and password
-* Configure Wi-Fi (SSID and PSK)
-
----
-
 # 📦 Download & Installation
 
 ### Recommended
