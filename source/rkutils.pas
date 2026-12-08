@@ -103,9 +103,9 @@ function DecodeDeviceUUID(Value: DWORD): QWORD;
 
 
 
-
 var
   terminate_all: boolean;
+
 
 implementation
 uses zstd, unit1;
@@ -248,6 +248,7 @@ begin
   end;
 
   Result := True;
+
 end;
 
 
@@ -288,8 +289,8 @@ begin
   if not RunCommand('/sbin/losetup --find --show --offset ' + IntToStr(Offset) + ' ' + FileName, OutStr) then
     raise Exception.Create('losetup fehlgeschlagen: ' + OutStr);
 
-  Result := Trim(OutStr);
-end;
+   Result := Trim(OutStr);
+ end;
 
 
 

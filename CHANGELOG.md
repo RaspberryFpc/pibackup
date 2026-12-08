@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project are documented in this file.
 
+## [2.1.7] - 2026-12-08
+
+### Bugfix
+
+Improved loop-device management: Loop devices are now reliably detached after image creation, including in case of errors or cancellation.
+
+
 ## [2.1.5] - 2026-09-27
 
 ### Bugfix

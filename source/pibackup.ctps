@@ -2,7 +2,7 @@
 <CONFIG>
   <ProjectSession>
     <Version Value="13"/>
-    <BuildModes Active="Debug"/>
+    <BuildModes Active="Release"/>
     <Units>
       <Unit>
         <Filename Value="pibackup.ppr"/>
@@ -28,10 +28,10 @@
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="0"/>
         <WindowIndex Value="0"/>
-        <TopLine Value="1644"/>
-        <CursorPos X="10" Y="1657"/>
+        <TopLine Value="2340"/>
+        <CursorPos X="34" Y="2351"/>
         <Bookmarks Count="1">
-          <Item0 X="18" Y="1896" Left="1" Top="1890" ID="6"/>
+          <Item0 Left="1" Top="1" ID="6"/>
         </Bookmarks>
       </Unit>
       <Unit>
@@ -41,8 +41,8 @@
         <UsageCount Value="203"/>
         <EditorIndex Value="8"/>
         <WindowIndex Value="0"/>
-        <TopLine Value="2289"/>
-        <CursorPos X="6" Y="2297"/>
+        <TopLine Value="236"/>
+        <CursorPos Y="298"/>
         <Bookmarks Count="1">
           <Item0 Y="198" Left="1" Top="198"/>
         </Bookmarks>
@@ -179,11 +179,10 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="TplScrollbarUnit"/>
         <Loaded Value="True"/>
-        <UsageCount Value="66"/>
+        <UsageCount Value="81"/>
         <EditorIndex Value="2"/>
         <WindowIndex Value="0"/>
-        <TopLine Value="782"/>
-        <CursorPos X="31" Y="796"/>
+        <CursorPos X="76" Y="11"/>
       </Unit>
       <Unit>
         <Filename Value="udiskiecontrol.pas"/>
@@ -191,7 +190,7 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="UdiskieControl"/>
         <Loaded Value="True"/>
-        <UsageCount Value="33"/>
+        <UsageCount Value="48"/>
         <EditorIndex Value="1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="139"/>
@@ -199,7 +198,7 @@
       </Unit>
       <Unit>
         <Filename Value="uupdate_dialog.pas"/>
-        <UsageCount Value="7"/>
+        <UsageCount Value="5"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="90"/>
@@ -208,13 +207,13 @@
       <Unit>
         <Filename Value="excludeparser.pas"/>
         <UnitName Value="ExcludeParser"/>
-        <UsageCount Value="174"/>
+        <UsageCount Value="172"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
       </Unit>
       <Unit>
         <Filename Value="deleteengine.pas"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <CursorPos X="37" Y="7"/>
@@ -222,7 +221,7 @@
       <Unit>
         <Filename Value="firstbootsetup.pas"/>
         <UnitName Value="FirstBootSetup"/>
-        <UsageCount Value="23"/>
+        <UsageCount Value="21"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <CursorPos X="43" Y="153"/>
@@ -230,7 +229,7 @@
       <Unit>
         <Filename Value="../pi_image/dhcp-cleanup.exclude"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="125"/>
+        <UsageCount Value="123"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="6"/>
@@ -239,7 +238,7 @@
       <Unit>
         <Filename Value="copyfilethread.pas"/>
         <UnitName Value="CopyFileThread"/>
-        <UsageCount Value="76"/>
+        <UsageCount Value="74"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="120"/>
@@ -248,7 +247,7 @@
       <Unit>
         <Filename Value="../pi_image/exclude.txt"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="120"/>
+        <UsageCount Value="118"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="18"/>
@@ -258,7 +257,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/stdctrls.pp"/>
         <FRMtype Value="0"/>
         <UnitName Value="StdCtrls"/>
-        <UsageCount Value="91"/>
+        <UsageCount Value="89"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="278"/>
@@ -267,7 +266,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/scrollbar.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="58"/>
+        <UsageCount Value="56"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="175"/>
@@ -276,7 +275,7 @@
       <Unit>
         <Filename Value="../pi_image/raspberry.exclude"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="5"/>
+        <UsageCount Value="3"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <CursorPos X="58" Y="73"/>
@@ -284,14 +283,14 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/fpcsrc/rtl/objpas/sysutils/sysstrh.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="1"/>
+        <UsageCount Value="9"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/local/codetyphon/fpcsrc/rtl/unix/sysutils.pp"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="1"/>
+        <UsageCount Value="9"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="99"/>
@@ -300,7 +299,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/interfaces/qt5/qt5object.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="11"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="323"/>
@@ -309,7 +308,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/interfaces/qt5/qt5int.pp"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="11"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="325"/>
@@ -319,7 +318,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/forms.pp"/>
         <FRMtype Value="0"/>
         <UnitName Value="Forms"/>
-        <UsageCount Value="76"/>
+        <UsageCount Value="74"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="498"/>
@@ -329,7 +328,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/components/packages_pl/pl_HtmlViewer/source/htmlview.pas"/>
         <FRMtype Value="0"/>
         <UnitName Value="HtmlView"/>
-        <UsageCount Value="86"/>
+        <UsageCount Value="84"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="501"/>
@@ -338,7 +337,7 @@
       <Unit>
         <Filename Value="../log.txt"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="7"/>
+        <UsageCount Value="5"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="20"/>
@@ -348,7 +347,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/lclclasses.pp"/>
         <FRMtype Value="0"/>
         <UnitName Value="LCLClasses"/>
-        <UsageCount Value="2"/>
+        <UsageCount Value="0"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="21"/>
@@ -357,7 +356,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/wincontrol.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="7557"/>
@@ -367,7 +366,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/controls.pp"/>
         <FRMtype Value="0"/>
         <UnitName Value="Controls"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="4653"/>
@@ -376,7 +375,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/control.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="8"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="2306"/>
@@ -385,7 +384,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/customcheckbox.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="8"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="105"/>
@@ -394,14 +393,14 @@
       <Unit>
         <Filename Value="msg_dlg.frm"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="5"/>
+        <UsageCount Value="3"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
       </Unit>
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/components/packages_pl/pl_HtmlViewer/source/StyleUn.pas"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="4"/>
+        <UsageCount Value="2"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="872"/>
@@ -410,7 +409,7 @@
       <Unit>
         <Filename Value="raspberry.exclude"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="59"/>
+        <UsageCount Value="57"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="119"/>
@@ -419,7 +418,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/customedit.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="26"/>
+        <UsageCount Value="24"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="492"/>
@@ -428,7 +427,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/interfaces/qt5/qt5widgets.pas"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="8"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="8702"/>
@@ -437,7 +436,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/application.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="1458"/>
@@ -447,7 +446,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/components/BaseUtils/lazmethodlist.pas"/>
         <FRMtype Value="0"/>
         <UnitName Value="LazMethodList"/>
-        <UsageCount Value="1"/>
+        <UsageCount Value="9"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="321"/>
@@ -456,7 +455,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/interfacebase.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="1"/>
+        <UsageCount Value="9"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="81"/>
@@ -466,7 +465,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/interfacebase.pp"/>
         <FRMtype Value="0"/>
         <UnitName Value="InterfaceBase"/>
-        <UsageCount Value="1"/>
+        <UsageCount Value="9"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="86"/>
@@ -475,7 +474,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/interfaces/qt5/qt5private.pp"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="18"/>
+        <UsageCount Value="16"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="713"/>
@@ -485,7 +484,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/customdrawncontrols.pas"/>
         <FRMtype Value="0"/>
         <UnitName Value="CustomDrawnControls"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="58"/>
@@ -494,7 +493,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/buttoncontrol.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="8"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="40"/>
@@ -503,7 +502,7 @@
       <Unit>
         <Filename Value="/usr/local/codetyphon/typhon/lcl/include/radiobutton.inc"/>
         <FRMtype Value="0"/>
-        <UsageCount Value="8"/>
+        <UsageCount Value="6"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="67"/>
@@ -513,7 +512,7 @@
         <Filename Value="/usr/local/codetyphon/typhon/lcl/grids.pas"/>
         <FRMtype Value="0"/>
         <UnitName Value="Grids"/>
-        <UsageCount Value="10"/>
+        <UsageCount Value="8"/>
         <EditorIndex Value="-1"/>
         <WindowIndex Value="0"/>
         <TopLine Value="12213"/>
@@ -523,7 +522,7 @@
         <Filename Value="/usr/local/codetyphon/fpcsrc/rtl/linux/unxsysch.inc"/>
         <FRMtype Value="0"/>
         <Loaded Value="True"/>
-        <UsageCount Value="11"/>
+        <UsageCount Value="18"/>
         <EditorIndex Value="9"/>
         <WindowIndex Value="0"/>
       </Unit>
@@ -532,7 +531,7 @@
         <FRMtype Value="0"/>
         <UnitName Value="Unix"/>
         <Loaded Value="True"/>
-        <UsageCount Value="11"/>
+        <UsageCount Value="18"/>
         <EditorIndex Value="10"/>
         <WindowIndex Value="0"/>
         <TopLine Value="12"/>
@@ -541,124 +540,124 @@
     </Units>
     <JumpHistory HistoryIndex="29">
       <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2189" Column="21" TopLine="2176"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2190" Column="9" TopLine="2177"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2285" Column="19" TopLine="2275"/>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="785" Column="45" TopLine="764"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="12" Column="36" TopLine="4"/>
+        <Caret Line="53" Column="22" TopLine="42"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1382" Column="8" TopLine="1374"/>
+        <Caret Line="112" Column="32" TopLine="94"/>
       </Position>
       <Position>
         <Filename Value="rkutils.pas"/>
-        <Caret Line="62" Column="12" TopLine="53"/>
+        <Caret Line="93" Column="29" TopLine="74"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="293" TopLine="285"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="94" Column="18" TopLine="83"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1382" Column="6" TopLine="1374"/>
+        <Caret Line="203" Column="31" TopLine="193"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="12" Column="42" TopLine="4"/>
+        <Caret Line="130" Column="21" TopLine="120"/>
       </Position>
       <Position>
         <Filename Value="rkutils.pas"/>
-        <Caret Line="10" Column="58"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1375" Column="6" TopLine="1367"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1433" Column="89" TopLine="1425"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1438" Column="6" TopLine="1430"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1512" Column="6" TopLine="1504"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1560" Column="6" TopLine="1552"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1575" Column="4" TopLine="1568"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1767" Column="6" TopLine="1759"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="1908" Column="4" TopLine="1900"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2133" Column="6" TopLine="2125"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2136" Column="6" TopLine="2128"/>
-      </Position>
-      <Position>
-        <Filename Value="updatedlg.pas"/>
-        <Caret Line="10" Column="54"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2291" Column="10" TopLine="2283"/>
-      </Position>
-      <Position>
-        <Filename Value="rkutils.pas"/>
-        <Caret Line="2297" Column="6" TopLine="2289"/>
+        <Caret Line="103" Column="37" TopLine="91"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1397" Column="6" TopLine="1389"/>
+        <Caret Line="156" Column="33" TopLine="146"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="111" Column="17" TopLine="94"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1657" Column="6" TopLine="1649"/>
+        <Caret Line="46" Column="32" TopLine="24"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1719" Column="6" TopLine="1711"/>
+        <Caret Line="208" Column="10" TopLine="188"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1724" Column="6" TopLine="1716"/>
+        <Caret Line="44" TopLine="35"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="103" Column="30" TopLine="99"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="109" Column="2" TopLine="100"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="2083" Column="6" TopLine="2075"/>
+        <Caret Line="1180" TopLine="1169"/>
+      </Position>
+      <Position>
+        <Filename Value="rkutils.pas"/>
+        <Caret Line="294" Column="2" TopLine="283"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="2150" Column="73" TopLine="22"/>
+        <Caret Line="11" Column="54"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1382" Column="10" TopLine="1369"/>
+        <Caret Line="150" Column="71" TopLine="143"/>
       </Position>
       <Position>
         <Filename Value="unit1.pas"/>
-        <Caret Line="1397" Column="10" TopLine="1384"/>
+        <Caret Line="1373" TopLine="1363"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1383" Column="18" TopLine="1370"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1386" Column="35" TopLine="1370"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1407" Column="35" TopLine="1389"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1386" Column="35" TopLine="1376"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1407" Column="35" TopLine="1389"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1695" TopLine="1673"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="1674" Column="3" TopLine="1674"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="55" Column="29" TopLine="44"/>
+      </Position>
+      <Position>
+        <Filename Value="unit1.pas"/>
+        <Caret Line="115" Column="39" TopLine="97"/>
       </Position>
     </JumpHistory>
     <RunParams>

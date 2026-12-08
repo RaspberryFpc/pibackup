@@ -128,7 +128,7 @@ type
     procedure EddeviceidcloneKeyPress(Sender: TObject; var Key: char);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
-        procedure plScrollbar1Scroll(Sender: TObject; ScrollPos: integer);
+    procedure plScrollbar1Scroll(Sender: TObject; ScrollPos: integer);
     procedure RadioButtonChange(Sender: TObject);
     procedure ModifyImage(mountpoint: string);
     procedure SpeedButton1Click(Sender: TObject);
@@ -154,10 +154,11 @@ type
   public
      clonedeleteP3, clonedeleteP4: boolean;
 
+
   end;
 
 const
-  Version = 'v2.1.5';
+  Version = 'v2.1.7';
   p2mpoint = '/tmp/p2_pibackup_img';
   p1mpoint = '/tmp/p1_pibackup_img';
   appname = 'PiBackup ' + version;
@@ -216,6 +217,7 @@ begin
 end;
 
 
+
 procedure cleangridrow(row: integer);
 begin
   grid.part[row].Name := '';
@@ -260,12 +262,18 @@ procedure Tform1.disablesel;
 begin
   disableSelection := True;
   edit1.ReadOnly := True;
+  radiobutton1.Enabled:=false;
+  radiobutton2.Enabled:=false;
+  radiobutton3.Enabled:=false;
 end;
 
 procedure Tform1.enablesel;
 begin
   disableSelection := False;
   edit1.ReadOnly := False;
+  radiobutton1.Enabled:=true;
+  radiobutton2.Enabled:=true;
+  radiobutton3.Enabled:=true;
 end;
 
 
@@ -334,8 +342,6 @@ begin
       Key := #0;  // ungültige Taste unterdrücken
   end;
 end;
-
-
 
 
 function SecToMiB(sec: int64): int64;
@@ -443,7 +449,7 @@ begin
   if Pos('/dev/', drive) <> 1 then Exit;
 
   // =========================================================
-  // 1. MBR LESEN (WICHTIG!)
+  // 1. MBR LESEN
   // =========================================================
 
   // Disk selbst
@@ -1061,7 +1067,7 @@ end;
 procedure TForm1.RadioButtonChange(Sender: TObject);
 begin
 
-
+  stopudiskie;
 
   panel1.Visible := False;
   panel2.Visible := False;
@@ -1138,6 +1144,9 @@ begin
     getdrives(combobox1.Items, False);
     GridUpdate(Sender);
    end;
+
+  startudiskie;
+
 end;
 
 
@@ -1168,7 +1177,6 @@ var
   x, w, h: integer;
 begin
   Application.QueueAsyncCall(@SetBaseThreadCount, 0);
-
 
   form1.Caption := appname;
 
@@ -1226,6 +1234,8 @@ begin
   CloseMountTarget(p2mpoint);
   RadioButtonChange(self);
   timer1.Enabled := True;
+
+//  stopudiskie;
 end;
 
 
@@ -1291,6 +1301,223 @@ end;
 
 
 
+//procedure TForm1.ButtonCreateImageClick(Sender: TObject);
+//var
+//  filename, sourcedrive, s, mp: ansistring;
+//  NewBlockCount: int64;
+//  blocksize: integer;
+//  deststream: TFileStream = nil;
+//  mbrwork: TMbr;
+//  sectorsperblock, p, p1: integer;
+//  dirpath: string;
+//  looppartition, errormsg: string;
+//begin
+//  stopudiskie;
+//  if not RunsAsRoot then
+//    raise Exception.Create('This application must be run as root. Please start with sudo.');
+//
+//  if ButtonCreateImage.tag > 0 then
+//  begin
+//    if MessageDlg('Confirmation', 'Do you really want to cancel?', mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+//    begin
+//      ButtonCreateImage.tag := 0;
+//      terminate_all := True;
+//      listbox1.items.add('Operation canceled by user.');
+//      enableSel;
+//      startudiskie;
+//      exit;
+//    end
+//    else
+//    begin
+//      terminate_all := False;
+//      startudiskie;
+//      exit;
+//    end;
+//  end;
+//  disableSel;
+//  ButtonCreateImage.tag := 1;
+//
+//  terminate_all := False;
+//  ButtonCreateImage.Caption := 'cancel';
+//  ListBox1.Items.Clear;
+//  ListBox1.Items.Add('');
+//  write_ini;
+//  ListBoxAddScroll(ListBox1, 'Creating image containing: ' + Grid.Part[1].Name + ' and ' + Grid.Part[2].Name);
+//
+//  try
+//    sourcedrive := combobox1.Text;
+//    sourcedrive := copy(sourcedrive, 1, pos(':', sourcedrive) - 1);
+//
+//
+//    filename := Trim(ChangeFileExt(Edit1.Text, '.img'));
+//
+//    mp := GetMountPointFromProc(filename);
+//    if (mp = '/') or (mp = '/boot') or (mp = '/boot/firmware') then
+//      raise Exception.Create('Destination is on a protected system partition: ' + mp);
+//
+//    listboxaddscroll(listbox1, '');
+//    listboxaddscroll(listbox1, starline(Sourcedrive + ' -> ' + ExtractFileName(Filename), 80));
+//    listboxaddscroll(listbox1, '');
+//
+//    if terminate_all then raise Exception.Create('Failed to create image from source drive');
+//
+//    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//    MakeImageFirst2Partitions(sourcedrive, filename, listbox1);
+//
+//    try
+//
+//
+//    //    mbrwork := Read_MBR(sourcedrive);
+//    if not Read_MBR(sourcedrive, errormsg, mbrwork) then
+//      fillchar(mbrwork.PartitionEntries, sizeof(mbrwork.PartitionEntries), 0);
+//
+//    FillChar(mbrwork.PartitionEntries[3], SizeOf(mbrwork.PartitionEntries[3]), 0);
+//    FillChar(mbrwork.PartitionEntries[4], SizeOf(mbrwork.PartitionEntries[4]), 0);
+//    Write_MBR(mbrwork, filename);
+//
+//    // check image
+//
+//
+//    looppartition := CreateLoopPartition(FileName, 2);
+//    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+//
+//
+//    if Pos('errors', LowerCase(s)) > 0 then
+//      Listboxaddscroll(listbox1, 'Filesystem check reported errors');
+//    CloseMountTarget(looppartition);
+//
+//
+//    MountPartition(filename, 2, p2mpoint);
+//
+//    // image ändern
+//    ModifyImage(p2mpoint);
+//    //RunCommand('sync', s);
+//    lSync;
+//    ListBoxaddscroll(listbox1, 'Removed unnecessary files from the image');
+//    ListBoxaddscroll(listbox1, '');
+//    ListBoxaddscroll(listbox1, 'Check the file system consistency of the image and correct it if necessary');
+//    ListBoxaddscroll(listbox1, '');
+//
+//    // umount und test filesystem
+//
+//    CloseMountTarget(p2mpoint);
+//    looppartition := CreateLoopPartition(FileName, 2);
+//    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+//    if Pos('errors', LowerCase(s)) > 0 then
+//      Listboxaddscroll(listbox1, 'Filesystem check reported errors');
+//
+//    //RunCommand('sync', s);
+//    lsync;
+//
+//    s := PrexeThreadedBash('/sbin/resize2fs -M -p ' + looppartition, listbox1, progressbar1, 1);
+//    progressbar1.Position := progressbar1.Max;
+//    NewBlockCount := GetValueAfterKeyword(s, 'is now');
+//    if NewBlockCount = 0 then
+//      raise Exception.Create('Failed to resize filesystem');
+//
+//    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+//
+//    // update filesize
+//    blocksize := -1;
+//    s := runbash('blkid ' + looppartition);
+//    p := pos('BLOCK_SIZE="', s);
+//    Inc(p, 12);
+//    p1 := pos('"', s, p + 1);
+//    s := copy(s, p, p1 - p);
+//    if not trystrtoint(s, blocksize) then
+//      raise Exception.Create('Error reading block size');
+//
+//    //  Listboxaddscroll(listbox1, 'Blocksize: ' + IntToStr(blocksize));
+//    sectorsperblock := blocksize div 512;
+//
+//    // grösse korrigieren
+//
+//    mbrwork.PartitionEntries[2].PartitionSize := NewBlockCount * sectorsperblock;
+//    Write_MBR(mbrwork, filename);
+//
+//
+//    try
+//      deststream := TFileStream.Create(filename, fmOpenReadWrite or fmShareDenyNone);
+//    except
+//      on E: Exception do
+//        raise Exception.Create('Cannot open image file for writing: ' + E.Message);
+//    end;
+//
+//    try
+//      deststream.Size := (mbrwork.PartitionEntries[2].FirstLBA + mbrwork.PartitionEntries[2].PartitionSize) * 512;
+//    finally
+//      deststream.Free;
+//    end;
+//
+//    // check filesystem
+//    runbash('/sbin/partprobe ' + looppartition);
+//    PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, Listbox1);
+//
+//
+//    Listboxaddscroll(listbox1, 'image-size - root only: ' + IntToStr(mbrwork.PartitionEntries[2].PartitionSize * 512) + ' bytes');
+//    Listboxaddscroll(listbox1, 'image-size - all: ' + IntToStr(FileSize(filename)) + ' bytes');
+//
+//    CloseMountTarget(looppartition);
+//
+//    MountPartition(filename, 2, p2mpoint);
+//    listboxaddscroll(listbox1, 'Clean empty blocks in root-image');
+//    ClearEmptyBlocks(listbox1, p2mpoint);
+//    CloseMountTarget(p2mpoint);
+//
+//    MountPartition(filename, 1, p1mpoint);
+//    listboxaddscroll(listbox1, 'Clean empty blocks in boot-image');
+//    ClearEmptyBlocks(listbox1, p1mpoint);
+//    CloseMountTarget(p1mpoint);
+//
+//    dirpath := ExtractFilePath(filename);
+//    fpchown(dirpath, 1000, 1000);
+//    fpchmod(dirpath, &777);
+//
+//
+//    fpchown(filename, 1000, 1000);
+//    fpchmod(filename, &666);
+//
+//
+//
+//
+//    if (not terminate_all) and (CheckBox1.Checked) then
+//    begin
+//      Listboxaddscroll(listbox1, '');
+//      Listboxaddscroll(listbox1, 'compressing with zstd');
+//
+//      CompressFileZstdWithProgress(filename, filename + '.zst', SpinEdit1.Value, 4, True, listbox1);
+//      if checkbox_Delimg.Checked and (not terminate_all) then deletefile(filename);
+//    end;
+//
+//  finally
+//
+//  end;
+//
+//
+//  except
+//    on E: Exception do
+//      Listboxaddscroll(listbox1, E.Message);
+//  end;
+//
+//
+//
+//  fpchown(filename + '.zst', 1000, 1000);
+//  fpchmod(filename + '.zst', &666);
+//
+//  Listboxaddscroll(listbox1, starline('all done', 80));
+//  Listboxaddscroll(listbox1, '');
+//  ButtonCreateImage.Caption := 'create image';
+//
+//  enableSel;
+//  ButtonCreateImage.tag := 0;
+//  startudiskie;
+//end;
+
+
+
+
+
 procedure TForm1.ButtonCreateImageClick(Sender: TObject);
 var
   filename, sourcedrive, s, mp: ansistring;
@@ -1302,10 +1529,9 @@ var
   dirpath: string;
   looppartition, errormsg: string;
 begin
-
+  stopudiskie;
   if not RunsAsRoot then
     raise Exception.Create('This application must be run as root. Please start with sudo.');
-
   if ButtonCreateImage.tag > 0 then
   begin
     if MessageDlg('Confirmation', 'Do you really want to cancel?', mtConfirmation, [mbYes, mbNo], 0) = mrYes then
@@ -1314,190 +1540,162 @@ begin
       terminate_all := True;
       listbox1.items.add('Operation canceled by user.');
       enableSel;
+      startudiskie;
       exit;
     end
     else
     begin
       terminate_all := False;
+      startudiskie;
       exit;
     end;
   end;
   disableSel;
   ButtonCreateImage.tag := 1;
-
   terminate_all := False;
+  looppartition := '';
+  filename := '';
   ButtonCreateImage.Caption := 'cancel';
   ListBox1.Items.Clear;
   ListBox1.Items.Add('');
   write_ini;
   ListBoxAddScroll(ListBox1, 'Creating image containing: ' + Grid.Part[1].Name + ' and ' + Grid.Part[2].Name);
-
   try
-    sourcedrive := combobox1.Text;
-    sourcedrive := copy(sourcedrive, 1, pos(':', sourcedrive) - 1);
-
-
-    filename := Trim(ChangeFileExt(Edit1.Text, '.img'));
-
-    mp := GetMountPointFromProc(filename);
-    if (mp = '/') or (mp = '/boot') or (mp = '/boot/firmware') then
-      raise Exception.Create('Destination is on a protected system partition: ' + mp);
-
-    listboxaddscroll(listbox1, '');
-    listboxaddscroll(listbox1, starline(Sourcedrive + ' -> ' + ExtractFileName(Filename), 80));
-    listboxaddscroll(listbox1, '');
-
-    if terminate_all then raise Exception.Create('Failed to create image from source drive');
-
-    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    MakeImageFirst2Partitions(sourcedrive, filename, listbox1);
-
     try
-    stopudiskie;
-
-    //    mbrwork := Read_MBR(sourcedrive);
-    if not Read_MBR(sourcedrive, errormsg, mbrwork) then
-      fillchar(mbrwork.PartitionEntries, sizeof(mbrwork.PartitionEntries), 0);
-
-    FillChar(mbrwork.PartitionEntries[3], SizeOf(mbrwork.PartitionEntries[3]), 0);
-    FillChar(mbrwork.PartitionEntries[4], SizeOf(mbrwork.PartitionEntries[4]), 0);
-    Write_MBR(mbrwork, filename);
-
-    // check image
-
-
-    looppartition := CreateLoopPartition(FileName, 2);
-    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
-    if Pos('errors', LowerCase(s)) > 0 then
-      Listboxaddscroll(listbox1, 'Filesystem check reported errors');
-    CloseMountTarget(looppartition);
-
-
-    MountPartition(filename, 2, p2mpoint);
-
-    // image ändern
-    ModifyImage(p2mpoint);
-    //RunCommand('sync', s);
-    lSync;
-    ListBoxaddscroll(listbox1, 'Removed unnecessary files from the image');
-    ListBoxaddscroll(listbox1, '');
-    ListBoxaddscroll(listbox1, 'Check the file system consistency of the image and correct it if necessary');
-    ListBoxaddscroll(listbox1, '');
-
-    // umount und test filesystem
-
-    CloseMountTarget(p2mpoint);
-    looppartition := CreateLoopPartition(FileName, 2);
-    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
-    if Pos('errors', LowerCase(s)) > 0 then
-      Listboxaddscroll(listbox1, 'Filesystem check reported errors');
-
-    //RunCommand('sync', s);
-    lsync;
-
-    s := PrexeThreadedBash('/sbin/resize2fs -M -p ' + looppartition, listbox1, progressbar1, 1);
-    progressbar1.Position := progressbar1.Max;
-    NewBlockCount := GetValueAfterKeyword(s, 'is now');
-    if NewBlockCount = 0 then
-      raise Exception.Create('Failed to resize filesystem');
-
-    s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
-
-    // update filesize
-    blocksize := -1;
-    s := runbash('blkid ' + looppartition);
-    p := pos('BLOCK_SIZE="', s);
-    Inc(p, 12);
-    p1 := pos('"', s, p + 1);
-    s := copy(s, p, p1 - p);
-    if not trystrtoint(s, blocksize) then
-      raise Exception.Create('Error reading block size');
-
-    //  Listboxaddscroll(listbox1, 'Blocksize: ' + IntToStr(blocksize));
-    sectorsperblock := blocksize div 512;
-
-    // grösse korrigieren
-
-    mbrwork.PartitionEntries[2].PartitionSize := NewBlockCount * sectorsperblock;
-    Write_MBR(mbrwork, filename);
-
-
-    try
-      deststream := TFileStream.Create(filename, fmOpenReadWrite or fmShareDenyNone);
-    except
-      on E: Exception do
-        raise Exception.Create('Cannot open image file for writing: ' + E.Message);
-    end;
-
-    try
-      deststream.Size := (mbrwork.PartitionEntries[2].FirstLBA + mbrwork.PartitionEntries[2].PartitionSize) * 512;
+      sourcedrive := combobox1.Text;
+      sourcedrive := copy(sourcedrive, 1, pos(':', sourcedrive) - 1);
+      filename := Trim(ChangeFileExt(Edit1.Text, '.img'));
+      mp := GetMountPointFromProc(filename);
+      if (mp = '/') or (mp = '/boot') or (mp = '/boot/firmware') then
+        raise Exception.Create('Destination is on a protected system partition: ' + mp);
+      listboxaddscroll(listbox1, '');
+      listboxaddscroll(listbox1, starline(Sourcedrive + ' -> ' + ExtractFileName(Filename), 80));
+      listboxaddscroll(listbox1, '');
+      if terminate_all then raise Exception.Create('Failed to create image from source drive');
+      MakeImageFirst2Partitions(sourcedrive, filename, listbox1);
+      if not Read_MBR(sourcedrive, errormsg, mbrwork) then
+        fillchar(mbrwork.PartitionEntries, sizeof(mbrwork.PartitionEntries), 0);
+      FillChar(mbrwork.PartitionEntries[3], SizeOf(mbrwork.PartitionEntries[3]), 0);
+      FillChar(mbrwork.PartitionEntries[4], SizeOf(mbrwork.PartitionEntries[4]), 0);
+      Write_MBR(mbrwork, filename);
+      looppartition := CreateLoopPartition(FileName, 2);
+      try
+        s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+        if Pos('errors', LowerCase(s)) > 0 then
+          Listboxaddscroll(listbox1, 'Filesystem check reported errors');
+      finally
+        CloseMountTarget(looppartition);
+        looppartition := '';
+      end;
+      MountPartition(filename, 2, p2mpoint);
+      try
+        ModifyImage(p2mpoint);
+        lSync;
+        ListBoxaddscroll(listbox1, 'Removed unnecessary files from the image');
+        ListBoxaddscroll(listbox1, '');
+        ListBoxaddscroll(listbox1, 'Check the file system consistency of the image and correct it if necessary');
+        ListBoxaddscroll(listbox1, '');
+      finally
+        CloseMountTarget(p2mpoint);
+      end;
+      looppartition := CreateLoopPartition(FileName, 2);
+      try
+        s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+        if Pos('errors', LowerCase(s)) > 0 then
+          Listboxaddscroll(listbox1, 'Filesystem check reported errors');
+        lsync;
+        s := PrexeThreadedBash('/sbin/resize2fs -M -p ' + looppartition, listbox1, progressbar1, 1);
+        progressbar1.Position := progressbar1.Max;
+        NewBlockCount := GetValueAfterKeyword(s, 'is now');
+        if NewBlockCount = 0 then
+          raise Exception.Create('Failed to resize filesystem');
+        s := PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, listbox1);
+        blocksize := -1;
+        s := runbash('blkid ' + looppartition);
+        p := pos('BLOCK_SIZE="', s);
+        if p = 0 then
+          raise Exception.Create('Error reading block size');
+        Inc(p, 12);
+        p1 := pos('"', s, p);
+        if p1 = 0 then
+          raise Exception.Create('Error reading block size');
+        s := copy(s, p, p1 - p);
+        if not trystrtoint(s, blocksize) then
+          raise Exception.Create('Error reading block size');
+        sectorsperblock := blocksize div 512;
+        mbrwork.PartitionEntries[2].PartitionSize := NewBlockCount * sectorsperblock;
+        Write_MBR(mbrwork, filename);
+        deststream := TFileStream.Create(filename, fmOpenReadWrite or fmShareDenyNone);
+        try
+          deststream.Size := (mbrwork.PartitionEntries[2].FirstLBA + mbrwork.PartitionEntries[2].PartitionSize) * 512;
+        finally
+          FreeAndNil(deststream);
+        end;
+        runbash('/sbin/partprobe ' + looppartition);
+        PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, Listbox1);
+        Listboxaddscroll(listbox1, 'image-size - root only: ' + IntToStr(mbrwork.PartitionEntries[2].PartitionSize * 512) + ' bytes');
+        Listboxaddscroll(listbox1, 'image-size - all: ' + IntToStr(FileSize(filename)) + ' bytes');
+      finally
+        CloseMountTarget(looppartition);
+        looppartition := '';
+      end;
+      MountPartition(filename, 2, p2mpoint);
+      try
+        listboxaddscroll(listbox1, 'Clean empty blocks in root-image');
+        ClearEmptyBlocks(listbox1, p2mpoint);
+      finally
+        CloseMountTarget(p2mpoint);
+      end;
+      MountPartition(filename, 1, p1mpoint);
+      try
+        listboxaddscroll(listbox1, 'Clean empty blocks in boot-image');
+        ClearEmptyBlocks(listbox1, p1mpoint);
+      finally
+        CloseMountTarget(p1mpoint);
+      end;
+      dirpath := ExtractFilePath(filename);
+      fpchown(dirpath, 1000, 1000);
+      fpchmod(dirpath, &777);
+      fpchown(filename, 1000, 1000);
+      fpchmod(filename, &666);
+      if (not terminate_all) and (CheckBox1.Checked) then
+      begin
+        Listboxaddscroll(listbox1, '');
+        Listboxaddscroll(listbox1, 'compressing with zstd');
+        CompressFileZstdWithProgress(filename, filename + '.zst', SpinEdit1.Value, 4, True, listbox1);
+        if checkbox_Delimg.Checked and (not terminate_all) then deletefile(filename);
+      end;
     finally
-      deststream.Free;
+      if looppartition <> '' then
+        CloseMountTarget(looppartition);
+      CloseMountTarget(p2mpoint);
+      CloseMountTarget(p1mpoint);
+      if Assigned(deststream) then
+        FreeAndNil(deststream);
     end;
-
-    // check filesystem
-    runbash('/sbin/partprobe ' + looppartition);
-    PrexeThreadedBash('/sbin/e2fsck -fy ' + looppartition, Listbox1);
-
-
-    Listboxaddscroll(listbox1, 'image-size - root only: ' + IntToStr(mbrwork.PartitionEntries[2].PartitionSize * 512) + ' bytes');
-    Listboxaddscroll(listbox1, 'image-size - all: ' + IntToStr(FileSize(filename)) + ' bytes');
-
-    CloseMountTarget(looppartition);
-
-    MountPartition(filename, 2, p2mpoint);
-    listboxaddscroll(listbox1, 'Clean empty blocks in root-image');
-    ClearEmptyBlocks(listbox1, p2mpoint);
-    CloseMountTarget(p2mpoint);
-
-    MountPartition(filename, 1, p1mpoint);
-    listboxaddscroll(listbox1, 'Clean empty blocks in boot-image');
-    ClearEmptyBlocks(listbox1, p1mpoint);
-    CloseMountTarget(p1mpoint);
-
-    dirpath := ExtractFilePath(filename);
-    fpchown(dirpath, 1000, 1000);
-    fpchmod(dirpath, &777);
-
-
-    fpchown(filename, 1000, 1000);
-    fpchmod(filename, &666);
-
-
-
-
-    if (not terminate_all) and (CheckBox1.Checked) then
-    begin
-      Listboxaddscroll(listbox1, '');
-      Listboxaddscroll(listbox1, 'compressing with zstd');
-
-      CompressFileZstdWithProgress(filename, filename + '.zst', SpinEdit1.Value, 4, True, listbox1);
-      if checkbox_Delimg.Checked and (not terminate_all) then deletefile(filename);
-    end;
-
-  finally
-        startudiskie;
-  end;
-
-
   except
     on E: Exception do
       Listboxaddscroll(listbox1, E.Message);
   end;
-
-
-
-  fpchown(filename + '.zst', 1000, 1000);
-  fpchmod(filename + '.zst', &666);
-
+  if filename <> '' then
+  begin
+    if FileExists(filename + '.zst') then
+    begin
+      fpchown(filename + '.zst', 1000, 1000);
+      fpchmod(filename + '.zst', &666);
+    end;
+  end;
   Listboxaddscroll(listbox1, starline('all done', 80));
   Listboxaddscroll(listbox1, '');
   ButtonCreateImage.Caption := 'create image';
-
   enableSel;
   ButtonCreateImage.tag := 0;
+  startudiskie;
 end;
+
+
+
+
 
 
 procedure TForm1.Btn_SaveLogClick(Sender: TObject);
@@ -1599,6 +1797,9 @@ var
   mbr:tmbr;
 
 begin
+
+  stopudiskie;
+
   if not RunsAsRoot then
     raise Exception.Create('This application must be run as root. Please start with sudo.');
 
@@ -1612,11 +1813,13 @@ begin
         ListBoxaddscroll(listbox1, 'Operation canceled by user.');
         ButtonWriteImagetodevice.Caption := 'write image to device';
         enablesel;
-        Exit;
+        startudiskie;
+         Exit;
       end
       else
       begin
         terminate_all := False;
+        startudiskie;
         exit;
       end;
     end;
@@ -1626,6 +1829,7 @@ begin
     if combobox1.Text = '' then
     begin
       ShowMessage('No target device selected');
+      startudiskie;
       exit;
     end;
 
@@ -1794,6 +1998,7 @@ begin
   ButtonWriteImagetodevice.Caption := 'write image to device';
   ButtonWriteImagetodevice.tag := 0;
   enablesel;
+  startudiskie;
 end;
 
 
@@ -1913,7 +2118,7 @@ begin
   PrexeThreadedBash('umount ' + device, listbox1);  // optional, wenn es gemountet war
   PrexeThreadedBash('losetup -d ' + device, listbox1);
   PrexeThreadedBash('rm -rf ' + p2mpoint, listbox1);
-//  runcommand('sudo systemctl start udisks2', s);
+  startudiskie;
 end;
 
 
@@ -1988,8 +2193,6 @@ begin
 end;
 
 
-
-
 procedure TForm1.ButtonWriteClonetodeviceClick(Sender: TObject);
 var
   newmbr, oldmbr: TMbr;
@@ -1999,6 +2202,7 @@ var
   re: boolean;
   clonemode:integer;
 begin
+  stopudiskie;
   if not RunsAsRoot then
     raise Exception.Create('This application must be run as root. Please start with sudo.');
   try
@@ -2013,9 +2217,11 @@ begin
         ListBoxAddScroll(ListBox1, 'Operation canceled by user.');
         ButtonWriteClonetodevice.Caption := 'clone to device';
         EnableSel;
+        startudiskie;
         Exit;
       end
       else
+      startudiskie;
         Exit;
     end;
 
@@ -2062,19 +2268,16 @@ begin
     if (clonemode and userabort) > 0 then
     begin
       listboxaddscroll(listbox1, 'operation aborted by user');
+      startudiskie;
       exit;
     end;
-
-
-
 
     re:=tryunmount(PartitionName(target, 1));
     re:=tryunmount(PartitionName(target, 2));
     re:=tryunmount(PartitionName(target, 3));
     re:=tryunmount(PartitionName(target, 4));
 
-     stopudiskie;
-
+    disableSel;
 
     fillchar(newmbr.PartitionEntries[3], sizeof(newmbr.PartitionEntries[3]), 0);
     fillchar(newmbr.PartitionEntries[4], sizeof(newmbr.PartitionEntries[4]), 0);
@@ -2102,6 +2305,7 @@ begin
     end else
     begin
       ListBoxaddscroll(listbox1, 'Error mounting: ' + partitionname(target, 1));
+      startudiskie;
       exit;
     end;
      re:=tryunmount(tempmountpoint);
@@ -2117,6 +2321,7 @@ begin
     else
     begin
       ListBoxaddscroll(listbox1, 'Error mounting: ' + partitionname(target, 2));
+      startudiskie;
       exit;
     end;
 
@@ -2129,7 +2334,6 @@ begin
     if clonemode and del_p3 =0 then newmbr.PartitionEntries[3]:=  oldmbr.PartitionEntries[3];
     if clonemode and del_p4 =0 then newmbr.PartitionEntries[4]:=  oldmbr.PartitionEntries[4];
     ListBoxaddscroll(listbox1, 'Set device signature in mbr');
-
 
     newmbr.DiskSignature:=sig;
     Write_MBR(newmbr, target);
@@ -2145,13 +2349,14 @@ begin
   EnableSel;
   Listboxaddscroll(listbox1, starline('all done', 80));
   Listboxaddscroll(listbox1, '');
-  //runcommand('sync', s);
   lsync;
   s := PrexeThreadedBash('partprobe ' + selecteddrive, listbox1);
   sleep(2000);
-    startudiskie;
+  enablesel;
+  startudiskie;
   end;
 end;
 
 
 end.
+
