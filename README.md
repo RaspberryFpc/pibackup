@@ -127,6 +127,9 @@ Incorrect usage may result in data loss.
 
 # 🔗 Other Projects
 
+* **PiExt – Raspberry Pi backup and restore tool for MBR-partitioned SD cards and storage devices. Creates and restores system images with Zstandard compression, supporting base and differential backups.
+  https://github.com/RaspberryFpc/piext
+
 * **raspberry-udp_audio_receiver** – Low-latency audio sender and receiver over UDP
   https://github.com/RaspberryFpc/raspberry-udp_audio_receiver
 
